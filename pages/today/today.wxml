@@ -1,0 +1,66 @@
+<!-- pages/today/today.wxml -->
+<view class="today-page">
+  <!-- 顶部问候 -->
+  <view class="header">
+    <view>
+      <text class="greeting">{{greeting}}</text>
+      <text class="date-text">{{dateText}}</text>
+    </view>
+    <view class="streak-badge" wx:if="{{streak > 0}}">
+      <text class="streak-num">{{streak}}</text>
+      <text class="streak-label">天</text>
+    </view>
+  </view>
+
+  <!-- 今日练习卡片 -->
+  <view class="practice-card" bindtap="onStartPractice">
+    <view class="card-tag">
+      <text class="tag">{{todayScript.tag || '止观'}}</text>
+    </view>
+    <text class="card-title">{{todayScript.title || '今日练习'}}</text>
+    <text class="card-desc">{{todayScript.intro || '点击开始今日止观练习'}}</text>
+    <view class="card-meta">
+      <text class="meta-item">◎ 约{{todayScript.durationMin || 10}}分钟</text>
+      <text class="meta-item" wx:if="{{hasPracticedToday}}">✓ 今日已完成</text>
+    </view>
+    <view class="card-btn">
+      <text>{{hasPracticedToday ? '再练一次' : '开始练习'}}</text>
+    </view>
+  </view>
+
+  <!-- AI 建议卡片 -->
+  <view class="section-title">最近建议</view>
+  <view class="card" wx:if="{{latestSuggestion}}">
+    <text class="suggestion-observation">{{latestSuggestion.observation}}</text>
+    <view class="divider"></view>
+    <text class="suggestion-detail">{{latestSuggestion.lifeReminder}}</text>
+    <view class="suggestion-footer" bindtap="onViewSuggestion">
+      <text class="view-more">查看完整建议 →</text>
+    </view>
+  </view>
+  <view class="card empty-suggestion" wx:else>
+    <text class="empty-text">完成第一次练习后，AI将为你生成个性化建议</text>
+  </view>
+
+  <!-- 快速状态自评 -->
+  <view class="section-title">今日状态</view>
+  <view class="card state-card">
+    <view class="state-row" wx:for="{{stateFields}}" wx:key="key">
+      <text class="state-label">{{item.label}}</text>
+      <view class="state-dots">
+        <view
+          class="state-dot {{currentState[item.key] >= n ? 'filled' : ''}}"
+          wx:for="{{[1,2,3,4,5]}}"
+          wx:for-item="n"
+          wx:key="*this"
+          data-field="{{item.key}}"
+          data-val="{{n}}"
+          bindtap="onStateSelect"
+        ></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全声明 -->
+  <text class="disclaimer">止观AI 不提供医疗建议，仅为正念练习辅助工具</text>
+</view>

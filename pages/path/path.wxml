@@ -1,0 +1,51 @@
+<!-- pages/path/path.wxml -->
+<view class="path-page">
+  <!-- 路径切换 -->
+  <view class="path-tabs">
+    <view
+      class="path-tab {{activeTab === '7' ? 'active' : ''}}"
+      bindtap="onTabSwitch"
+      data-tab="7"
+    >7天入门</view>
+    <view
+      class="path-tab {{activeTab === '21' ? 'active' : ''}}"
+      bindtap="onTabSwitch"
+      data-tab="21"
+    >21天基础</view>
+  </view>
+
+  <!-- 说明 -->
+  <text class="path-desc" wx:if="{{activeTab === '7'}}">建立基础止观练习，了解止与观的核心方法</text>
+  <text class="path-desc" wx:elif="{{activeTab === '21'}}">系统深化练习，培养稳定的日常止观习惯</text>
+
+  <!-- 路径列表 -->
+  <view class="path-list">
+    <view
+      class="path-item {{item.day <= completedDays ? 'completed' : ''}} {{item.day === completedDays + 1 ? 'current' : ''}}"
+      wx:for="{{currentPath}}"
+      wx:key="day"
+      bindtap="onPathItemTap"
+      data-scriptid="{{item.scriptId}}"
+      data-day="{{item.day}}"
+      data-completed="{{item.day <= completedDays}}"
+    >
+      <view class="item-left">
+        <view class="day-circle">
+          <text class="day-num" wx:if="{{item.day > completedDays}}">{{item.day}}</text>
+          <text class="day-check" wx:else>✓</text>
+        </view>
+        <view class="item-line" wx:if="{{item.day < currentPath.length}}"></view>
+      </view>
+      <view class="item-content">
+        <view class="item-header">
+          <text class="item-title">{{item.title}}</text>
+          <view class="item-tag {{item.tag === '止' ? 'tag-zhi' : item.tag === '观' ? 'tag-guan' : 'tag-zhiguan'}}">
+            <text>{{item.tag}}</text>
+          </view>
+        </view>
+        <text class="item-desc">{{item.desc}}</text>
+        <text class="item-duration">⏱ {{item.durationMin}} 分钟</text>
+      </view>
+    </view>
+  </view>
+</view>

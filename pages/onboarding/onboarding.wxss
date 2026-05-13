@@ -1,0 +1,135 @@
+/* pages/onboarding/onboarding.wxss */
+.onboarding-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: 0 40rpx 120rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 6rpx;
+  background: var(--color-border);
+  border-radius: 3rpx;
+  margin-top: 24rpx;
+  margin-bottom: 12rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 3rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  text-align: right;
+  display: block;
+  margin-bottom: 48rpx;
+}
+
+/* 步骤内容 */
+.step-view {
+  flex: 1;
+}
+
+.step-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--color-text);
+  display: block;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.step-hint {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  display: block;
+  margin-bottom: 40rpx;
+}
+
+/* 选项列表 */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.option-item {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 32rpx 36rpx;
+  border: 2rpx solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  transition: all 0.2s;
+}
+
+.option-item.selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-pale);
+}
+
+.option-label {
+  font-size: 30rpx;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.option-item.selected .option-label {
+  color: var(--color-primary);
+}
+
+.option-sub {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+/* 评分区 */
+.score-section {
+  margin-top: 16rpx;
+}
+
+/* 底部按钮 */
+.btn-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 40rpx calc(env(safe-area-inset-bottom) + 24rpx);
+  background: var(--color-bg);
+  display: flex;
+  gap: 20rpx;
+}
+
+.btn-back {
+  flex: 0 0 auto;
+  width: 160rpx;
+  height: 96rpx;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-xl);
+  font-size: 28rpx;
+  border: 2rpx solid var(--color-border);
+}
+
+.btn-next {
+  flex: 1;
+  height: 96rpx;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.btn-next[disabled] {
+  background: var(--color-border);
+  color: var(--color-text-hint);
+}

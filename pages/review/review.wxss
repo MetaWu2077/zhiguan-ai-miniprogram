@@ -1,0 +1,77 @@
+/* pages/review/review.wxss */
+.review-page {
+  padding: 32rpx 32rpx 80rpx;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* 标签组 */
+.state-tags,
+.stuck-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.state-tag {
+  padding: 16rpx 28rpx;
+  border-radius: 100rpx;
+  font-size: 26rpx;
+  background: var(--color-primary-pale);
+  color: var(--color-primary);
+  border: 2rpx solid transparent;
+  transition: all 0.18s ease;
+}
+
+.state-tag.is-active {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+  box-shadow: 0 8rpx 20rpx rgba(58, 125, 110, 0.25);
+  font-weight: 600;
+}
+
+/* 文字输入 */
+.review-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+  line-height: 1.8;
+  margin-top: 16rpx;
+  box-sizing: border-box;
+}
+
+.textarea-placeholder {
+  color: var(--color-text-hint);
+  font-size: 28rpx;
+}
+
+.char-count {
+  display: block;
+  text-align: right;
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  margin-top: 8rpx;
+}
+
+/* 跳过链接 */
+.skip-link {
+  display: block;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--color-text-hint);
+  margin-top: 32rpx;
+  padding: 16rpx;
+}
+
+.btn-primary {
+  margin-top: 16rpx;
+}
+
+.btn-primary[disabled] {
+  background: var(--color-border);
+  color: var(--color-text-hint);
+  box-shadow: none;
+}

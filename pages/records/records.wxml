@@ -1,0 +1,52 @@
+<!-- pages/records/records.wxml -->
+<view class="records-page">
+  <!-- 统计概览 -->
+  <view class="stats-row">
+    <view class="stat-item">
+      <text class="stat-num">{{totalDays}}</text>
+      <text class="stat-label">总练习天</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{streak}}</text>
+      <text class="stat-label">连续天数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{totalMinutes}}</text>
+      <text class="stat-label">总分钟数</text>
+    </view>
+  </view>
+
+  <!-- 状态变化（占位） -->
+  <view class="card state-trend-card">
+    <text class="card-title">状态趋势</text>
+    <text class="coming-soon">完成更多练习后，这里将显示你的压力、专注度等状态变化趋势</text>
+  </view>
+
+  <!-- 练习历史 -->
+  <view class="section-title">最近练习记录</view>
+
+  <view wx:if="{{records.length > 0}}">
+    <view class="record-item" wx:for="{{records}}" wx:key="id">
+      <view class="record-left">
+        <text class="record-date">{{item.dateDisplay}}</text>
+        <text class="record-script">{{item.scriptTitle}}</text>
+      </view>
+      <view class="record-right">
+        <text class="record-duration">{{item.durationDisplay}}</text>
+        <view class="record-score-change" wx:if="{{item.hasScore}}">
+          <text class="score-delta {{item.stressDelta < 0 ? 'positive' : 'neutral'}}">
+            压力 {{item.stressDelta > 0 ? '+' : ''}}{{item.stressDelta}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">◎</text>
+    <text>还没有练习记录，去完成第一次练习吧</text>
+    <button class="btn-go" bindtap="onGoPractice">去练习</button>
+  </view>
+</view>
