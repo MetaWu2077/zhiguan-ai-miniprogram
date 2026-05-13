@@ -1,0 +1,31 @@
+<view wx:if="{{loading}}" class="loading">正在拉取记录...</view>
+
+<view class="page" wx:if="{{!loading}}">
+  <view class="top-card">
+    <view class="title">法师案例纠偏台</view>
+    <view class="desc">自动从工作流拉取全部记录，点击卡片进入详情纠偏。</view>
+    <button size="mini" bindtap="onRefresh">刷新记录</button>
+    <view class="status">{{statusText}}</view>
+  </view>
+
+  <view class="error" wx:if="{{errorText}}">{{errorText}}</view>
+
+  <view
+    class="record-card"
+    wx:for="{{records}}"
+    wx:key="recordId"
+    data-item="{{item}}"
+    bindtap="onSelectRecord"
+  >
+    <view class="record-date">{{item.date}}</view>
+    <view class="record-title">{{item.title}}</view>
+  </view>
+
+  <view class="empty" wx:if="{{!errorText && records.length === 0}}">暂无记录</view>
+
+  <view class="debug-card" wx:if="{{debugText}}">
+    <view class="debug-title">调试信息</view>
+    <textarea class="debug-textarea" value="{{debugText}}" disabled />
+    <button size="mini" bindtap="onCopyDebug">复制调试信息</button>
+  </view>
+</view>

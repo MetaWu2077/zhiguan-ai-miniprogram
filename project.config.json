@@ -1,0 +1,14 @@
+{
+  "appid": "touristappid",
+  "projectname": "zhiguan-ai-miniprogram-teacher",
+  "miniprogramRoot": "./",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  }
+}

@@ -1,0 +1,45 @@
+<view wx:if="{{loading}}" class="loading">加载中...</view>
+
+<view class="page" wx:if="{{!loading}}">
+  <view class="error" wx:if="{{errorText}}">{{errorText}}</view>
+
+  <view wx:if="{{caseCard}}">
+    <view class="card summary-card">
+      <view class="summary-title">摘要</view>
+      <view class="summary-row">用户：{{caseCard.summaryUserNameView}}</view>
+      <view class="summary-row">时间：{{caseCard.summaryTimeView}}</view>
+      <view class="summary-row">风险：{{caseCard.riskLevelLabelView}}</view>
+      <view class="summary-row">说明：{{caseCard.caseSummary || '暂无摘要'}}</view>
+    </view>
+
+    <view class="card human-card">
+      <view class="card-title">用户练习：Human</view>
+      <view class="content">{{caseCard.userPracticeViewText}}</view>
+    </view>
+
+    <view class="card ai-card">
+      <view class="card-title">AI指导</view>
+      <view class="guide-item"><text class="guide-key">observation：</text>{{caseCard.aiGuidance.observation}}</view>
+      <view class="guide-item"><text class="guide-key">suggestion：</text>{{caseCard.aiGuidance.suggestion}}</view>
+      <view class="guide-item"><text class="guide-key">lifeReminder：</text>{{caseCard.aiGuidance.lifeReminder}}</view>
+      <view class="guide-item"><text class="guide-key">tomorrowFocus：</text>{{caseCard.aiGuidance.tomorrowFocus}}</view>
+    </view>
+
+    <view class="card">
+      <view class="label">法师指导意见</view>
+      <textarea
+        class="textarea"
+        placeholder="请输入法师指导意见"
+        bindinput="onTeacherAdviceInput"
+        value="{{form.teacherAdvice}}"
+      />
+      <button type="primary" loading="{{submitting}}" bindtap="onSubmit">提交</button>
+    </view>
+
+    <view class="card debug-card" wx:if="{{debugText}}">
+      <view class="label">调试信息</view>
+      <textarea class="debug-textarea" value="{{debugText}}" disabled />
+      <button size="mini" bindtap="onCopyDebug">复制调试信息</button>
+    </view>
+  </view>
+</view>
