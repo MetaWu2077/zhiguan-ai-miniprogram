@@ -1,0 +1,78 @@
+<!-- pages/suggestion/suggestion.wxml -->
+<view class="suggestion-page">
+  <view wx:if="{{suggestion}}">
+    <!-- 安全提示 banner（高风险模板时显示） -->
+    <view class="safety-banner" wx:if="{{suggestion.isSafetyTemplate && suggestion.safetyLevel === 'high'}}">
+      <text class="safety-banner-text">⚠ 如需帮助，请联系专业心理援助机构</text>
+    </view>
+
+    <!-- 观察 -->
+    <view class="card section-card">
+      <view class="section-label">
+        <text class="section-icon">◎</text>
+        <text class="section-name">观察</text>
+      </view>
+      <text class="section-content">{{suggestion.observation}}</text>
+    </view>
+
+    <!-- 建议 -->
+    <view class="card section-card">
+      <view class="section-label">
+        <text class="section-icon">◈</text>
+        <text class="section-name">建议</text>
+      </view>
+      <text class="section-content">{{suggestion.suggestion}}</text>
+    </view>
+
+    <!-- 生活提醒 -->
+    <view class="card section-card">
+      <view class="section-label">
+        <text class="section-icon">◇</text>
+        <text class="section-name">生活提醒</text>
+      </view>
+      <text class="section-content">{{suggestion.lifeReminder}}</text>
+    </view>
+
+    <!-- 明日重点 -->
+    <view class="card section-card" wx:if="{{suggestion.tomorrowFocus}}">
+      <view class="section-label">
+        <text class="section-icon">→</text>
+        <text class="section-name">明日重点</text>
+      </view>
+      <text class="section-content">{{suggestion.tomorrowFocus}}</text>
+    </view>
+
+    <!-- mock 提示 -->
+    <view class="mock-notice" wx:if="{{suggestion.isMock && !suggestion.isSafetyTemplate}}">
+      <text>💡 当前为示例建议（Mock模式或AI暂不可用）</text>
+    </view>
+
+    <!-- 反馈区 -->
+    <view class="card feedback-card" wx:if="{{!suggestion.isSafetyTemplate}}">
+      <text class="feedback-title">这些建议对你有帮助吗？</text>
+      <view class="feedback-btns">
+        <button
+          class="feedback-btn {{feedback === 'helpful' ? 'active-helpful' : ''}}"
+          bindtap="onFeedback"
+          data-val="helpful"
+        >👍  有帮助</button>
+        <button
+          class="feedback-btn {{feedback === 'unhelpful' ? 'active-unhelpful' : ''}}"
+          bindtap="onFeedback"
+          data-val="unhelpful"
+        >👎  没帮助</button>
+      </view>
+      <text class="feedback-thanks" wx:if="{{feedback}}">感谢你的反馈，这将帮助我们改进</text>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <text class="empty-icon">◎</text>
+    <text>完成练习后，AI将在这里为你生成个性化建议</text>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions" wx:if="{{suggestion}}">
+    <button class="btn-primary" bindtap="onGoToday">回到今日</button>
+  </view>
+</view>

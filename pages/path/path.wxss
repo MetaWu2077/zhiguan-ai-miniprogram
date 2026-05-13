@@ -1,0 +1,183 @@
+/* pages/path/path.wxss */
+.path-page {
+  padding: 0 0 80rpx;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* 路径切换 tab */
+.path-tabs {
+  display: flex;
+  background: var(--color-surface);
+  border-bottom: 1rpx solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.path-tab {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  position: relative;
+}
+
+.path-tab.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.path-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  right: 25%;
+  height: 4rpx;
+  background: var(--color-primary);
+  border-radius: 2rpx;
+}
+
+/* 路径描述 */
+.path-desc {
+  display: block;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  padding: 24rpx 40rpx 12rpx;
+  line-height: 1.7;
+}
+
+/* 路径列表 */
+.path-list {
+  padding: 16rpx 32rpx;
+}
+
+.path-item {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 0;
+  opacity: 0.5;
+}
+
+.path-item.completed {
+  opacity: 1;
+}
+
+.path-item.current {
+  opacity: 1;
+}
+
+/* 左侧进度轴 */
+.item-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 64rpx;
+}
+
+.day-circle {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.path-item.completed .day-circle {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.path-item.current .day-circle {
+  border-color: var(--color-primary);
+  background: var(--color-primary-pale);
+}
+
+.day-num {
+  font-size: 26rpx;
+  color: var(--color-text-hint);
+}
+
+.path-item.current .day-num {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.day-check {
+  font-size: 28rpx;
+  color: #fff;
+}
+
+.item-line {
+  flex: 1;
+  width: 2rpx;
+  background: var(--color-border);
+  margin: 6rpx 0;
+  min-height: 30rpx;
+}
+
+/* 内容区 */
+.item-content {
+  flex: 1;
+  padding: 8rpx 0 40rpx;
+}
+
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 10rpx;
+}
+
+.item-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.item-tag {
+  padding: 4rpx 16rpx;
+  border-radius: 100rpx;
+  font-size: 22rpx;
+}
+
+.item-tag.tag-zhi {
+  background: #e8f4fd;
+  color: #2980b9;
+}
+
+.item-tag.tag-guan {
+  background: #fef9e7;
+  color: #d4ac0d;
+}
+
+.item-tag.tag-zhiguan {
+  background: var(--color-primary-pale);
+  color: var(--color-primary);
+}
+
+.item-tag text {
+  font-size: 22rpx;
+}
+
+.item-desc {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.item-duration {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+}

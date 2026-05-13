@@ -1,0 +1,7 @@
+{
+  "name": "fastgptRag",
+  "version": "1.0.0",
+  "description": "止观AI - FastGPT RAG问答云函数",
+  "main": "index.js",
+  "dependencies": {}
+}

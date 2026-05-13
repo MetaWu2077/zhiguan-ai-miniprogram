@@ -1,0 +1,97 @@
+/* pages/profile/profile.wxss */
+.profile-page {
+  padding: 32rpx 32rpx 80rpx;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* 用户卡 */
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
+  margin-bottom: 40rpx;
+}
+
+.avatar-placeholder {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: var(--color-primary-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.user-goal {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.user-sub {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+/* 区块标题 */
+.section-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--color-text-hint);
+  letter-spacing: 2rpx;
+  margin-bottom: 12rpx;
+  padding-left: 4rpx;
+}
+
+/* 菜单卡片 */
+.menu-card {
+  margin-bottom: 32rpx;
+  padding: 0 32rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 36rpx 0;
+  gap: 12rpx;
+}
+
+.menu-label {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--color-text);
+}
+
+.menu-sub {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: var(--color-text-hint);
+}
+
+.danger-text {
+  color: var(--color-danger);
+}
+
+/* 底部说明 */
+.footer-note {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--color-text-hint);
+  padding: 32rpx 0;
+  line-height: 1.8;
+}

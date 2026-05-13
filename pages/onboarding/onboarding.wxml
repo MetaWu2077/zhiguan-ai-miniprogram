@@ -1,0 +1,92 @@
+<!-- pages/onboarding/onboarding.wxml -->
+<view class="onboarding-page">
+  <!-- 进度条 -->
+  <view class="progress-bar">
+    <view class="progress-fill" style="width: {{(step / totalSteps) * 100}}%"></view>
+  </view>
+  <text class="progress-text">{{step}} / {{totalSteps}}</text>
+
+  <!-- Step 1: 练习目标 -->
+  <view class="step-view" wx:if="{{step === 1}}">
+    <text class="step-title">你希望通过止观练习达到什么目标？</text>
+    <text class="step-hint">可选择最符合你情况的一项</text>
+    <view class="option-list">
+      <view
+        class="option-item {{form.goal === item.value ? 'selected' : ''}}"
+        wx:for="{{goalOptions}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        data-field="goal"
+        bindtap="onSelect"
+      >
+        <text class="option-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 2: 经验水平 -->
+  <view class="step-view" wx:if="{{step === 2}}">
+    <text class="step-title">你有多少正念/冥想练习经验？</text>
+    <view class="option-list">
+      <view
+        class="option-item {{form.experience === item.value ? 'selected' : ''}}"
+        wx:for="{{experienceOptions}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        data-field="experience"
+        bindtap="onSelect"
+      >
+        <text class="option-label">{{item.label}}</text>
+        <text class="option-sub">{{item.sub}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 3: 每日可用时间 -->
+  <view class="step-view" wx:if="{{step === 3}}">
+    <text class="step-title">每天你大概能用多少时间练习？</text>
+    <view class="option-list">
+      <view
+        class="option-item {{form.dailyMinutes === item.value ? 'selected' : ''}}"
+        wx:for="{{timeOptions}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        data-field="dailyMinutes"
+        bindtap="onSelect"
+      >
+        <text class="option-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 4: 基线评分 -->
+  <view class="step-view" wx:if="{{step === 4}}">
+    <text class="step-title">此刻你的状态如何？</text>
+    <text class="step-hint">评分仅用于记录初始状态，1=很低/轻，5=很高/重</text>
+
+    <view class="score-section">
+      <view class="score-row" wx:for="{{scoreFields}}" wx:key="key">
+        <text class="score-label">{{item.label}}</text>
+        <view class="score-options">
+          <view
+            class="score-item {{form.baseline[item.key] === score ? 'active' : ''}}"
+            wx:for="{{[1,2,3,4,5]}}"
+            wx:for-item="score"
+            wx:key="*this"
+            data-field="{{item.key}}"
+            data-score="{{score}}"
+            bindtap="onScoreSelect"
+          >{{score}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="btn-area">
+    <button class="btn-back" bindtap="onBack" wx:if="{{step > 1}}">上一步</button>
+    <button class="btn-next" bindtap="onNext" disabled="{{!canNext}}">
+      {{step === totalSteps ? '开始练习' : '下一步'}}
+    </button>
+  </view>
+</view>

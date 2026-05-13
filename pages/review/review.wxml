@@ -1,0 +1,73 @@
+<!-- pages/review/review.wxml -->
+<view class="review-page">
+  <text class="page-title">练后复盘</text>
+  <text class="page-subtitle">如实记录你的体验，AI将据此给出个性化建议</text>
+
+  <!-- 练后状态评分 -->
+  <view class="card">
+    <text class="card-title">此刻感受如何？（1低→5高）</text>
+    <view class="score-row" wx:for="{{scoreFields}}" wx:key="key">
+      <text class="score-label">{{item.label}}</text>
+      <view class="score-options">
+        <view
+          class="score-item {{postScore[item.key] === s ? 'active' : ''}}"
+          wx:for="{{[1,2,3,4,5]}}"
+          wx:for-item="s"
+          wx:key="*this"
+          data-field="{{item.key}}"
+          data-score="{{s}}"
+          bindtap="onScoreSelect"
+        >{{s}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 练后状态标签 -->
+  <view class="card">
+    <text class="card-title">练习中的感受（可多选）</text>
+    <view class="state-tags">
+      <view
+        class="state-tag {{item.selected ? 'is-active' : ''}}"
+        wx:for="{{stateOptions}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onStateToggle"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 卡点选择 -->
+  <view class="card">
+    <text class="card-title">练习中遇到了什么困难？（可多选）</text>
+    <view class="stuck-tags">
+      <view
+        class="state-tag {{item.selected ? 'is-active' : ''}}"
+        wx:for="{{stuckOptions}}"
+        wx:key="label"
+        data-item="{{item.label}}"
+        bindtap="onStuckToggle"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 文字复盘 -->
+  <view class="card">
+    <text class="card-title">有什么想记录的？（选填）</text>
+    <textarea
+      class="review-textarea"
+      placeholder="今天练习时注意到什么？有什么想法或感受？"
+      placeholder-class="textarea-placeholder"
+      value="{{reviewText}}"
+      bindinput="onReviewInput"
+      maxlength="500"
+      auto-height
+    />
+    <text class="char-count">{{reviewText.length}} / 500</text>
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="btn-primary" bindtap="onSubmit" loading="{{loading}}" disabled="{{!canSubmit}}">
+    获取AI建议
+  </button>
+  <text class="skip-link" bindtap="onSkip">跳过，直接回到今日页</text>
+</view>

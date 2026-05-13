@@ -1,0 +1,56 @@
+<!-- pages/welcome/welcome.wxml -->
+<view class="welcome-page">
+  <!-- 顶部装饰区 -->
+  <view class="hero">
+    <view class="logo-mark">
+      <text class="logo-zh">止观</text>
+      <text class="logo-en">AI</text>
+    </view>
+    <text class="hero-title">每日止观训练</text>
+    <text class="hero-desc">用观察与安定，陪伴你的每一天</text>
+  </view>
+
+  <!-- 功能介绍 -->
+  <view class="features">
+    <view class="feature-item">
+      <text class="feature-icon">◎</text>
+      <view class="feature-text">
+        <text class="feature-title">止：安定身心</text>
+        <text class="feature-desc">通过呼吸训练，减少散乱，找到内在的安静</text>
+      </view>
+    </view>
+    <view class="divider-light"></view>
+    <view class="feature-item">
+      <text class="feature-icon">◈</text>
+      <view class="feature-text">
+        <text class="feature-title">观：觉察当下</text>
+        <text class="feature-desc">开放地观察身体、情绪和想法，不被它们控制</text>
+      </view>
+    </view>
+    <view class="divider-light"></view>
+    <view class="feature-item">
+      <text class="feature-icon">◇</text>
+      <view class="feature-text">
+        <text class="feature-title">AI 个性化建议</text>
+        <text class="feature-desc">根据每次练习状态，给出具体可操作的引导</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作区 -->
+  <view class="action-area">
+    <button class="btn-primary" bindtap="onStart">开始止观之旅</button>
+    <text class="disclaimer-link" bindtap="onShowDisclaimer">阅读非医疗声明 →</text>
+  </view>
+
+  <!-- 非医疗声明弹窗 -->
+  <view class="modal-mask" wx:if="{{showDisclaimer}}" bindtap="onCloseDisclaimer">
+    <view class="modal-card" catchtap="">
+      <text class="modal-title">非医疗声明</text>
+      <scroll-view class="modal-scroll" scroll-y>
+        <text class="modal-body">止观AI 是一款正念练习辅助工具，旨在帮助用户建立日常止观（正念冥想）习惯。\n\n本应用提供的所有内容，包括练习引导、AI建议及相关文字，均不构成任何医疗、心理诊断或治疗意见，不能替代专业医疗机构的诊断和治疗。\n\n如果你正在经历严重的心理困扰、精神疾病症状、或有伤害自己及他人的想法，请立即停止使用本应用，并寻求专业心理健康机构的帮助：\n\n• 全国心理援助热线：400-161-9995\n• 北京心理危机研究与干预中心：010-82951332\n\n使用本应用即表示你理解并同意以上声明。</text>
+      </scroll-view>
+      <button class="btn-modal-close" bindtap="onCloseDisclaimer">我已了解</button>
+    </view>
+  </view>
+</view>

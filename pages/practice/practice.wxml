@@ -1,0 +1,44 @@
+<!-- pages/practice/practice.wxml -->
+<view class="practice-page" style="background: {{bgColor}}">
+  <!-- 顶部信息 -->
+  <view class="practice-header">
+    <text class="practice-title">{{script.title}}</text>
+    <text class="timer-text">{{timerDisplay}}</text>
+  </view>
+
+  <!-- 引导词 -->
+  <view class="guidance-area">
+    <text class="guidance-text">{{currentPhaseText}}</text>
+  </view>
+
+  <!-- 进度指示 -->
+  <view class="phase-progress">
+    <view
+      class="phase-dot {{phaseIndex >= i ? 'done' : ''}} {{phaseIndex === i ? 'current' : ''}}"
+      wx:for="{{script.phases}}"
+      wx:key="index"
+      wx:for-item="phase"
+      wx:for-index="i"
+    ></view>
+  </view>
+
+  <!-- 呼吸圆圈 动画（CSS驱动） -->
+  <view class="breathe-circle-wrap" wx:if="{{isRunning}}">
+    <view class="breathe-circle {{breatheState}}"></view>
+  </view>
+
+  <!-- 控制按钮 -->
+  <view class="controls">
+    <button class="ctrl-btn ctrl-pause" bindtap="onTogglePause" wx:if="{{!isFinished}}">
+      {{isRunning ? '暂停' : '继续'}}
+    </button>
+    <button class="ctrl-btn ctrl-finish" bindtap="onFinish">
+      {{isFinished ? '进入复盘' : '提前结束'}}
+    </button>
+  </view>
+
+  <!-- 结束语（练习完成后显示） -->
+  <view class="ending-card" wx:if="{{isFinished}}">
+    <text class="ending-text">{{script.ending}}</text>
+  </view>
+</view>

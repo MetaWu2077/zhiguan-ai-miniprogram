@@ -1,0 +1,61 @@
+<!-- pages/profile/profile.wxml -->
+<view class="profile-page">
+  <!-- 用户信息 -->
+  <view class="user-card card">
+    <view class="avatar-placeholder">◎</view>
+    <view class="user-info">
+      <text class="user-goal">{{profile.goal || '未设置练习目标'}}</text>
+      <text class="user-sub">{{experienceLabel}} · 每日{{profile.dailyMinutes || 10}}分钟</text>
+    </view>
+  </view>
+
+  <!-- 配置选项 -->
+  <view class="section-title">练习设置</view>
+  <view class="menu-card card">
+    <view class="menu-item" bindtap="onReset">
+      <text class="menu-label">重新填写入门问卷</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item">
+      <text class="menu-label">提醒设置</text>
+      <text class="menu-sub">功能开发中</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="onToggleMock">
+      <text class="menu-label">Mock模式（开发调试）</text>
+      <switch checked="{{mockMode}}" bindchange="onToggleMock" color="#3a7d6e" style="transform:scale(0.8)"/>
+    </view>
+  </view>
+
+  <!-- 隐私与数据 -->
+  <view class="section-title">隐私与数据</view>
+  <view class="menu-card card">
+    <view class="menu-item" bindtap="onShowPrivacy">
+      <text class="menu-label">隐私声明</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item danger" bindtap="onDeleteData">
+      <text class="menu-label danger-text">申请删除我的数据</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="section-title">关于</view>
+  <view class="menu-card card">
+    <view class="menu-item">
+      <text class="menu-label">版本</text>
+      <text class="menu-sub">v1.0.0 MVP</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="onShowDisclaimer">
+      <text class="menu-label">非医疗声明</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <text class="footer-note">止观AI 是正念练习辅助工具，不提供任何医疗建议</text>
+</view>
